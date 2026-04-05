@@ -2,7 +2,9 @@ package com.skg.gestao_eventos.controller;
 
 import com.skg.gestao_eventos.dto.request.RequisiçãoEventoDTO;
 import com.skg.gestao_eventos.dto.response.RetornoEventoDTO;
+import com.skg.gestao_eventos.dto.response.RetornoStatusEventosDTO;
 import com.skg.gestao_eventos.dto.update.AtualizarEventoDTO;
+import com.skg.gestao_eventos.entity.Evento;
 import com.skg.gestao_eventos.service.EventoService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,7 @@ public class EventoController {
     @Autowired
     private EventoService eventoService;
 
+
     @PostMapping
     public ResponseEntity<RetornoEventoDTO> salvarEvento(@RequestBody @Valid RequisiçãoEventoDTO requisiçãoEventoDTO, UriComponentsBuilder uriBuilder){
         var evento = eventoService.salvarEvento(requisiçãoEventoDTO);
@@ -29,6 +32,18 @@ public class EventoController {
     public ResponseEntity<List<RetornoEventoDTO>> retornoListaUsuario(){
         var evento = eventoService.retornarListaEvento();
         return ResponseEntity.ok(evento);
+    }
+    @GetMapping("/abertos")
+    public List<RetornoStatusEventosDTO> listarAbertos(){
+        return eventoService.listarEventosAbertos();
+    }
+    @GetMapping("/andamentos")
+    public List<RetornoStatusEventosDTO> listarEmAndamentos(){
+        return eventoService.listarEventosEmAndamentos();
+    }
+    @GetMapping("/encerrados")
+    public List<RetornoStatusEventosDTO> listarEncerrados(){
+        return eventoService.listarEventosEncerrados();
     }
     @GetMapping("/{id}")
     public ResponseEntity<RetornoEventoDTO> retornoEventoId(@PathVariable Long id){

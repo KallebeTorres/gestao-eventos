@@ -2,8 +2,10 @@ package com.skg.gestao_eventos.service;
 
 import com.skg.gestao_eventos.dto.request.RequisiçãoEventoDTO;
 import com.skg.gestao_eventos.dto.response.RetornoEventoDTO;
+import com.skg.gestao_eventos.dto.response.RetornoStatusEventosDTO;
 import com.skg.gestao_eventos.dto.update.AtualizarEventoDTO;
 import com.skg.gestao_eventos.entity.Evento;
+import com.skg.gestao_eventos.enums.StatusEvento;
 import com.skg.gestao_eventos.exceptions.DataBaseException;
 import com.skg.gestao_eventos.exceptions.EntityNotFoundException;
 import com.skg.gestao_eventos.repository.EventoRepository;
@@ -28,6 +30,21 @@ public class EventoService {
     public List<RetornoEventoDTO> retornarListaEvento(){
         var listaEvento = eventoRepository.findAll().stream().map(RetornoEventoDTO::new).toList();
         return listaEvento;
+    }
+    @Transactional(readOnly = true)
+    public List<RetornoStatusEventosDTO> listarEventosAbertos() {
+        var evento = eventoRepository.findByStatusEvento(StatusEvento.ABERTO).stream().map(RetornoStatusEventosDTO::new).toList();
+        return evento;
+    }
+    @Transactional(readOnly = true)
+    public List<RetornoStatusEventosDTO> listarEventosEmAndamentos(){
+        var evento = eventoRepository.findByStatusEvento(StatusEvento.EM_ANDAMENTO).stream().map(RetornoStatusEventosDTO::new).toList();
+        return evento;
+    }
+    @Transactional(readOnly = true)
+    public List<RetornoStatusEventosDTO> listarEventosEncerrados(){
+        var evento = eventoRepository.findByStatusEvento(StatusEvento.ENCERRADO).stream().map(RetornoStatusEventosDTO::new).toList();
+        return evento;
     }
     @Transactional(readOnly = true)
     public RetornoEventoDTO retornoEventoId(Long id){

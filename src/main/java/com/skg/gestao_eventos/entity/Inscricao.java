@@ -32,9 +32,4 @@ public class Inscricao {
     @JoinColumn(name = "evento_id")
     private Evento evento;
 
-
-    public Inscricao(RequisiçãoInscricaoDTO requisiçãoInscricaoDTO) {
-        this.dataInscricao = requisiçãoInscricaoDTO.dataInscricao();
-        this.status = requisiçãoInscricaoDTO.status();
-    }
 }

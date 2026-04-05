@@ -6,8 +6,9 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 public record RequisiçãoInscricaoDTO(
-        LocalDateTime dataInscricao,
         @NotNull
-        StatusInscricao status
+        Long eventoId,
+        @NotNull
+        Long userId
 ){
 }

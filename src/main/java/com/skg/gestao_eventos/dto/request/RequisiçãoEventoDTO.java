@@ -10,13 +10,14 @@ public record RequisiçãoEventoDTO(
         String titulo,
         @NotBlank
         String descricao,
+        @NotNull
         LocalDateTime dataInicio,
+        @NotNull
         LocalDateTime dataFim,
         @NotBlank
         String local,
         @NotNull
-        Integer vagasTotais,
-        @NotNull
-        Integer vagasDisponiveis
+        Integer vagasTotais
+
         ) {
 }

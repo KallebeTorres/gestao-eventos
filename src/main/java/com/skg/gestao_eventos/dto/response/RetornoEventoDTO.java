@@ -8,6 +8,7 @@ public record RetornoEventoDTO (
         Long id,
         String titulo,
         String descricao,
+        LocalDateTime dataAberturaEvento,
         LocalDateTime dataInicio,
         LocalDateTime dataFim,
         String local,
@@ -15,6 +16,6 @@ public record RetornoEventoDTO (
         Integer vagasDisponiveis
 ){
     public RetornoEventoDTO(Evento evento){
-        this(evento.getId(), evento.getTitulo(), evento.getDescricao(), evento.getDataInicio(), evento.getDataFim(), evento.getLocal(), evento.getVagasTotais(), evento.getVagasDisponiveis());
+        this(evento.getId(), evento.getTitulo(), evento.getDescricao(), evento.getDataAberturaInscricao(), evento.getDataInicio(), evento.getDataFim(), evento.getLocal(), evento.getVagasTotais(), evento.getVagasDisponiveis());
     }
 }

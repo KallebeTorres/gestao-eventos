@@ -19,13 +19,13 @@ public class InscricaoController {
     private InscricaoService inscricaoService;
 
     @PostMapping
-    public ResponseEntity<RetornoInscricaoDTO> salvarInscricao(@RequestBody @Valid RequisiçãoInscricaoDTO requisiçãoInscricaoDTO, UriComponentsBuilder uriBuilder){
-        var inscricao = inscricaoService.salvarInscricao(requisiçãoInscricaoDTO);
+    public ResponseEntity<RetornoInscricaoDTO> realizarInscricao(@RequestBody @Valid RequisiçãoInscricaoDTO requisiçãoInscricaoDTO, UriComponentsBuilder uriBuilder){
+        var inscricao = inscricaoService.realizarInscricao(requisiçãoInscricaoDTO);
         URI local = uriBuilder.path("/inscricoes/{id}").buildAndExpand(inscricao).toUri();
         return ResponseEntity.created(local).body(inscricao);
     }
     @GetMapping
-    public ResponseEntity<List<RetornoInscricaoDTO>> retornoListaUsuario(){
+    public ResponseEntity<List<RetornoInscricaoDTO>> retornoListaInscricao(){
         var inscricao = inscricaoService.retornarListaInscricao();
         return ResponseEntity.ok(inscricao);
     }
@@ -35,8 +35,8 @@ public class InscricaoController {
         return ResponseEntity.ok(inscricaoId);
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarUsuarioDTO(@PathVariable Long id){
-        inscricaoService.deletarInscricao(id);
+    public ResponseEntity<Void> cancelarIncricao(@PathVariable Long id){
+        inscricaoService.cancelarInscricao(id);
         return ResponseEntity.noContent().build();
     }
 }

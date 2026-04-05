@@ -3,11 +3,13 @@ package com.skg.gestao_eventos.entity;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.skg.gestao_eventos.dto.request.RequisiçãoEventoDTO;
 import com.skg.gestao_eventos.dto.update.AtualizarEventoDTO;
+import com.skg.gestao_eventos.enums.StatusEvento;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.Set;
@@ -25,11 +27,14 @@ public class Evento {
     private String titulo;
     @Column(columnDefinition = "TEXT")
     private String descricao;
-    private LocalDateTime dataInicio;
-    private LocalDateTime dataFim;
+    @CreationTimestamp
+    LocalDateTime dataAberturaInscricao;
+    LocalDateTime dataInicio;
+    LocalDateTime dataFim;
     private String local;
     private Integer vagasTotais;
     private Integer vagasDisponiveis;
+    private StatusEvento statusEvento;
 
     @ManyToOne
     @JoinColumn(name = "organizador_id")
@@ -46,7 +51,8 @@ public class Evento {
         this.dataFim = requisiçãoEventoDTO.dataFim();
         this.local = requisiçãoEventoDTO.local();
         this.vagasTotais = requisiçãoEventoDTO.vagasTotais();
-        this.vagasDisponiveis = requisiçãoEventoDTO.vagasDisponiveis();
+        this.vagasDisponiveis = requisiçãoEventoDTO.vagasTotais();
+        this.statusEvento = StatusEvento.ABERTO;
     }
 
     public void atualizarInformacoes(AtualizarEventoDTO atualizarEventoDTO) {
