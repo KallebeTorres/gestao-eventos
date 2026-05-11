@@ -6,13 +6,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Set;
 
 public record AtualizarUserDTO (
-        @NotNull
-        Long id,
         String nome,
         String email,
-        String senha,
-        RoleUser role,
-        Set<Long> eventos,
-        Set<Long> inscricoes
+        String senha
 ){
 }

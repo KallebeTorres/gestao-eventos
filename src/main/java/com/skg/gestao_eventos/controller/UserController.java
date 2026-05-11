@@ -35,6 +35,11 @@ public class UserController {
         var userId = userService.retornoUserId(id);
         return ResponseEntity.ok(userId);
     }
+    @PutMapping("/me")
+    public ResponseEntity<RetornoUserDTO> atualizarUsuarioLogado(@RequestBody AtualizarUserDTO dto){
+        var user = userService.atualizarUsuarioLogado(dto);
+        return ResponseEntity.ok(user);
+    }
     @PutMapping("/{id}")
     public ResponseEntity<RetornoUserDTO> atualizarUser(@PathVariable Long id, @RequestBody @Valid AtualizarUserDTO atualizarUserDTO){
         var user = userService.atualizarUser(id, atualizarUserDTO);

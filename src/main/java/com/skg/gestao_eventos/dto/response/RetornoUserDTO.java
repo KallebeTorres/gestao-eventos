@@ -7,10 +7,9 @@ public record RetornoUserDTO (
         Long id,
         String nome,
         String email,
-        String senha,
         RoleUser role
         ){
     public RetornoUserDTO(User user){
-       this(user.getId(), user.getNome(), user.getEmail(), user.getSenha(), user.getRole());
+       this(user.getId(), user.getNome(), user.getEmail(), user.getRole());
     }
 }

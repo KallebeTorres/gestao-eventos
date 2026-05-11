@@ -7,8 +7,6 @@ import java.time.LocalDateTime;
 
 public record RequisiçãoInscricaoDTO(
         @NotNull
-        Long eventoId,
-        @NotNull
-        Long userId
+        Long eventoId
 ){
 }

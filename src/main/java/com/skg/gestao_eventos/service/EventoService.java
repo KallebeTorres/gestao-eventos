@@ -6,6 +6,7 @@ import com.skg.gestao_eventos.dto.response.RetornoStatusEventosDTO;
 import com.skg.gestao_eventos.dto.update.AtualizarEventoDTO;
 import com.skg.gestao_eventos.entity.Evento;
 import com.skg.gestao_eventos.enums.StatusEvento;
+import com.skg.gestao_eventos.exceptions.BusinessException;
 import com.skg.gestao_eventos.exceptions.DataBaseException;
 import com.skg.gestao_eventos.exceptions.EntityNotFoundException;
 import com.skg.gestao_eventos.repository.EventoRepository;
@@ -14,6 +15,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -55,8 +57,27 @@ public class EventoService {
     @Transactional
     public RetornoEventoDTO atualizarEvento(Long id, AtualizarEventoDTO atualizarEventoDTO){
         var evento = eventoRepository.findById(id)
-                .orElseThrow(()-> new EntityNotFoundException("evento com id"+id+"não encontrado"));
+                .orElseThrow(() -> new EntityNotFoundException("evento com id " + id + " não encontrado"));
+
+        if (atualizarEventoDTO.dataFim() != null) {
+            LocalDateTime novaDataFim = atualizarEventoDTO.dataFim();
+            LocalDateTime agora = LocalDateTime.now();
+
+            if (novaDataFim.isBefore(agora)) {
+                throw new BusinessException("Data de fim não pode ser no passado");
+            }
+
+            if (novaDataFim.isBefore(evento.getDataInicio())) {
+                throw new BusinessException("Data de fim não pode ser anterior à data de início");
+            }
+
+            if (novaDataFim.isBefore(evento.getDataFim())) {
+                throw new BusinessException("Data de fim não pode ser reduzida");
+            }
+        }
+
         evento.atualizarInformacoes(atualizarEventoDTO);
+
         return new RetornoEventoDTO(evento);
     }
     @Transactional

@@ -13,12 +13,6 @@ public record RequisiçãoUserDTO(
         @NotBlank
         String email,
         @NotBlank
-        String senha,
-        @Enumerated
-        RoleUser role,
-        @NotNull
-        Set<Long> eventos,
-        @NotNull
-        Set<Long> inscricoes
+        String senha
 ) {
 }
